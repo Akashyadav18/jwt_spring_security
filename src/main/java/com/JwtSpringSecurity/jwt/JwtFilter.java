@@ -1,5 +1,6 @@
 package com.JwtSpringSecurity.jwt;
 
+import com.JwtSpringSecurity.entity.Role;
 import io.jsonwebtoken.Claims;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -33,8 +34,13 @@ public class JwtFilter extends OncePerRequestFilter {
         if(token != null && SecurityContextHolder.getContext().getAuthentication() == null){
             Claims claims = jwtService.verifySignatureAndExtractAllClaims(token);
 
-            String role = claims.get("Role", String.class);
-            List<SimpleGrantedAuthority> simpleGrantedAuthorities = List.of(new SimpleGrantedAuthority("ROLE_"+role));
+            Role role = Role.valueOf("ROLE_"+ claims.get("Role", String.class));
+
+            List<SimpleGrantedAuthority> simpleGrantedAuthorities = new ArrayList<>(List.of(new SimpleGrantedAuthority(role.name())));
+
+            role.getPermissions().forEach(permission -> {
+                simpleGrantedAuthorities.add(new SimpleGrantedAuthority(permission.name()));
+            });
 
             if(!jwtService.isTokenExpired(token)){
                 UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken

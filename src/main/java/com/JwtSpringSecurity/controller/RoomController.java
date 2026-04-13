@@ -8,19 +8,19 @@ import org.springframework.web.bind.annotation.*;
 public class RoomController {
 
     @PostMapping("/addroom")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('ROOM_ADD')")
     public String addRooms(){
         return "Rooms Added Successfully";
     }
 
     @GetMapping("/getroom/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF', 'GUEST')")
+    @PreAuthorize("hasAuthority('ROOM_VIEW')")
     public String getRoomById(@PathVariable Long id){
-        return "Room by id";
+        return "Room by id: "+id;
     }
 
     @GetMapping("/Allrooms")
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
+    @PreAuthorize("hasAuthority('ROOM_VIEW_ALL')")
     public String getRoom(){
         return "All Rooms";
     }

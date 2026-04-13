@@ -11,7 +11,9 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 @Service
 public class UserServiceImpl implements UserService,UserDetailsService {
@@ -30,11 +32,17 @@ public class UserServiceImpl implements UserService,UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         UserEntity user = getUserFromUsername(username);
+        List<SimpleGrantedAuthority> authorities = new ArrayList<>();
+        authorities.add(new SimpleGrantedAuthority(user.getRole().name()));
+
+        user.getRole().getPermissions().forEach(permission -> {
+            authorities.add(new SimpleGrantedAuthority(permission.name()));
+        });
         return User
                 .builder()
                 .username(user.getUsername())
                 .password(user.getPassword())
-                .authorities(new SimpleGrantedAuthority(user.getRole()))
+                .authorities(authorities)
                 .build();
     }
 

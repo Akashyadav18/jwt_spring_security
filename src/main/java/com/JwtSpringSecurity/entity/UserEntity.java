@@ -23,7 +23,8 @@ public class UserEntity {
     @Column
     private boolean isActive;
     @Column
-    private String role;
+    @Enumerated(EnumType.STRING)
+    private Role role;
 
     @CreationTimestamp
     @Column(updatable = false, name = "created_at")
