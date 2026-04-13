@@ -16,12 +16,16 @@ public class JwtService {
 
     private static final String SECRET_KEY = "3cfa76ef14937c1c0ea519f8wfo057a80fcd04a7420f8e8bcd0a7567c272e007b";
 
-    public String buildToken(String username){
+    public String buildToken(String username, String role){
+
+        HashMap<String, Object> claims = new HashMap<>();
+        claims.put("Role", role);
+
         return Jwts.builder()
                 .setSubject(username)
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + 1000*60*30))
-                .addClaims(new HashMap<>())
+                .addClaims(claims)
                 .signWith(getSecretKey(), SignatureAlgorithm.HS256)
                 .compact();
     }

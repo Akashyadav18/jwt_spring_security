@@ -3,6 +3,7 @@ package com.JwtSpringSecurity.service;
 import com.JwtSpringSecurity.entity.UserEntity;
 import com.JwtSpringSecurity.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -33,7 +34,7 @@ public class UserServiceImpl implements UserService,UserDetailsService {
                 .builder()
                 .username(user.getUsername())
                 .password(user.getPassword())
-                .authorities(Collections.emptyList())
+                .authorities(new SimpleGrantedAuthority(user.getRole()))
                 .build();
     }
 
@@ -46,6 +47,7 @@ public class UserServiceImpl implements UserService,UserDetailsService {
         userEntity.setUsername(user.getUsername());
         userEntity.setPassword(passwordEncoder.encode(user.getPassword()));
         userEntity.setActive(true);
+        userEntity.setRole(user.getRole());
 
         return userRepo.save(userEntity);
     }

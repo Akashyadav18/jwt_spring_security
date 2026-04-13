@@ -22,6 +22,8 @@ public class UserEntity {
     private String password;
     @Column
     private boolean isActive;
+    @Column
+    private String role;
 
     @CreationTimestamp
     @Column(updatable = false, name = "created_at")

@@ -5,6 +5,7 @@ import com.JwtSpringSecurity.service.UserServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -34,6 +35,14 @@ public class SecurityConfig {
                                 .permitAll()
                                 .requestMatchers("/api/auth/**")
                                 .permitAll()
+
+//                                .requestMatchers(HttpMethod.POST, "/api/rooms/addroom")
+//                                .hasRole("ADMIN")
+//                                .requestMatchers(HttpMethod.GET, "/api/rooms/Allrooms")
+//                                .hasAnyRole("ADMIN", "STAFF")
+//                                .requestMatchers(HttpMethod.GET, "/api/rooms/getroom/{id}")
+//                                .hasAnyRole("ADMIN", "STAFF", "GUEST")
+
                                 .anyRequest().authenticated()
                         )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);

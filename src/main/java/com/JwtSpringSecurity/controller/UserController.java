@@ -64,7 +64,14 @@ public class UserController {
                     )
             );
             if(authenticate.isAuthenticated()){
-                return jwtService.buildToken(authRequest.getUsername());
+                String role = authenticate
+                        .getAuthorities()
+                        .iterator()
+                        .next()
+                        .getAuthority()
+                        //we should always use prefix ROLE_ . This should be use when we want to inform spring security about the role. But don't add when passing in JWT
+                        .replace("ROLE_", "");
+                return jwtService.buildToken(authRequest.getUsername(), role);
             }
             return "Invalid Credentials";
         } catch(Exception e){
